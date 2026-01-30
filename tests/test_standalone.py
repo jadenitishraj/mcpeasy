@@ -7,8 +7,7 @@ from mcpeasy import connect, MCPClient, MCPResponse
 
 def test_imports():
     """Test that all imports work correctly."""
-    print("✅ Test 1: Imports successful")
-    return True
+    print("Test 1: Imports successful")
 
 
 def test_connect_function():
@@ -16,8 +15,7 @@ def test_connect_function():
     client = connect("python -m test_server")
     assert isinstance(client, MCPClient)
     assert client.command == ["python", "-m", "test_server"]
-    print("✅ Test 2: connect() function works correctly")
-    return True
+    print("Test 2: connect() function works correctly")
 
 
 def test_command_parsing():
@@ -32,8 +30,7 @@ def test_command_parsing():
         client = connect(cmd)
         assert client.command == expected, f"Failed for: {cmd}"
     
-    print("✅ Test 3: Command parsing works correctly")
-    return True
+    print("Test 3: Command parsing works correctly")
 
 
 def test_response_dataclass():
@@ -50,8 +47,7 @@ def test_response_dataclass():
     assert resp2.content == ""
     assert resp2.error == "Connection failed"
     
-    print("✅ Test 4: MCPResponse dataclass works correctly")
-    return True
+    print("Test 4: MCPResponse dataclass works correctly")
 
 
 def test_client_attributes():
@@ -69,8 +65,7 @@ def test_client_attributes():
     # Check initial state
     assert client.session is None
     
-    print("✅ Test 5: MCPClient attributes and methods exist")
-    return True
+    print("Test 5: MCPClient attributes and methods exist")
 
 
 def test_version():
@@ -78,8 +73,7 @@ def test_version():
     import mcpeasy
     assert hasattr(mcpeasy, '__version__')
     assert mcpeasy.__version__ == "0.1.0"
-    print(f"✅ Test 6: Version check passed (v{mcpeasy.__version__})")
-    return True
+    print(f"Test 6: Version check passed (v{mcpeasy.__version__})")
 
 
 def test_package_metadata():
@@ -88,8 +82,7 @@ def test_package_metadata():
     assert hasattr(mcpeasy, '__author__')
     assert hasattr(mcpeasy, '__license__')
     assert mcpeasy.__license__ == "MIT"
-    print("✅ Test 7: Package metadata present")
-    return True
+    print("Test 7: Package metadata present")
 
 
 async def test_client_lifecycle():
@@ -103,13 +96,12 @@ async def test_client_lifecycle():
     # Test close doesn't crash
     await client.close()
     
-    print("✅ Test 8: Client lifecycle works")
-    return True
+    print("Test 8: Client lifecycle works")
 
 
 def main():
     """Run all tests."""
-    print("🧪 MCPEasy Standalone Test Suite\n")
+    print("MCPEasy Standalone Test Suite\n")
     print("="*60)
     
     tests = [
@@ -131,7 +123,7 @@ def main():
             test()
             passed += 1
         except Exception as e:
-            print(f"❌ {test.__name__} failed: {e}")
+            print(f"FAILED: {test.__name__} - {e}")
             failed += 1
     
     # Run async tests
@@ -141,17 +133,17 @@ def main():
             asyncio.run(test())
             passed += 1
         except Exception as e:
-            print(f"❌ {test.__name__} failed: {e}")
+            print(f"FAILED: {test.__name__} - {e}")
             failed += 1
     
     print("\n" + "="*60)
-    print(f"📊 Results: {passed} passed, {failed} failed")
+    print(f"Results: {passed} passed, {failed} failed")
     
     if failed == 0:
-        print("🎉 All tests passed!")
+        print("All tests passed!")
         return 0
     else:
-        print("⚠️  Some tests failed")
+        print("Some tests failed")
         return 1
 
 
