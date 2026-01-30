@@ -6,7 +6,7 @@ Thank you for your interest in contributing to MCPEasy! 🎉
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/mcpeasy.git
+   git clone https://github.com/jadenitishraj/mcpeasy.git
    cd mcpeasy
    ```
 
