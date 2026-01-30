@@ -198,7 +198,7 @@ Close the client and clean up resources.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/mcpeasy.git
+git clone https://github.com/jadenitishraj/mcpeasy.git
 cd mcpeasy
 
 # Install in development mode
@@ -232,9 +232,9 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Links
 
-- **Documentation**: https://github.com/yourusername/mcpeasy
+- **Documentation**: https://github.com/jadenitishraj/mcpeasy
 - **PyPI**: https://pypi.org/project/mcpeasy/
-- **Issues**: https://github.com/yourusername/mcpeasy/issues
+- **Issues**: https://github.com/jadenitishraj/mcpeasy/issues
 - **MCP Specification**: https://modelcontextprotocol.io/
 
 ## Star History
